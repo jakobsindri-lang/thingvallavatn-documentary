@@ -13,9 +13,12 @@ const AETI_CONFIG = {
   maxShiftDays: 14,      // mesta hliðrun sem sást 1. maí til 15. júní á árunum 2000–2019
   normalWithinDays: 4,   // FORSENDA: minni munur telst „á svipuðum tíma“
   minWarmingPerDay: 0.02,// °C á dag; hlýni vatnið hægar segir hitamunur ekkert um daga
-  // Prófað á vorunum 2000–2019: á þessu bili er hliðrunin stöðug og fer aldrei yfir 14 daga.
-  // Í apríl og eftir miðjan júní sveiflast hún of mikið til að segja eitthvað um klakið.
-  from: "05-01", to: "06-15"
+  from: "04-20", to: "09-15",   // sama og veiðitímabilið
+  // Snemma vors ýkir vatnshitinn hliðrunina. Á vorunum 2000–2019 skilaði aðeins þriðjungur af
+  // hliðruninni 20. apríl sér í lok maí, helmingur 30. apríl. Því er hún dempuð fram til 31. maí.
+  dampStart: 0.35, dampPerDay: 0.016,
+  // Eftir 15. júní er toppurinn liðinn og sumarhitinn segir ekkert um hann: matið er fryst þann dag.
+  freeze: "06-15"
 };
 
 const aetiDay = 86400000;
@@ -24,10 +27,13 @@ const aetiAvg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
 
 // history: { "2027-05-01": 4.2, … }   baseline: { ar: 8, dagar: { "05-01": 3.9, … } }
 function estimateHatchShift(now, history, baseline, cfg = AETI_CONFIG) {
-  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  let today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const md = aetiIso(today).slice(5);
   if (!baseline || !(baseline.ar >= cfg.minBaselineYears)) return { state: "no-baseline" };
   if (md < cfg.from || md > cfg.to) return { state: "off-season" };
+  const past = md > cfg.freeze;
+  if (past) today = new Date(`${today.getUTCFullYear()}-${cfg.freeze}T00:00:00Z`);
+  const phase = past ? "past" : md < "05-01" ? "first" : "live";
 
   // Aðeins heilir dagar: gærdagurinn og 13 dagar þar á undan
   const diffs = [], temps = [];
@@ -54,27 +60,36 @@ function estimateHatchShift(now, history, baseline, cfg = AETI_CONFIG) {
   if (rate < cfg.minWarmingPerDay) return { state: "no-data" };
 
   const diff = aetiAvg(diffs);
-  const raw = diff / rate;                                   // jákvætt = fyrr á ferð
+  const sinceStart = (today - new Date(`${today.getUTCFullYear()}-${cfg.from}T00:00:00Z`)) / aetiDay;
+  const damp = Math.min(1, cfg.dampStart + cfg.dampPerDay * sinceStart);
+  const raw = (diff / rate) * damp;                          // jákvætt = fyrr á ferð
   const days = Math.max(-cfg.maxShiftDays, Math.min(cfg.maxShiftDays, raw));
   const level = Math.abs(days) < cfg.normalWithinDays ? "normal" : days > 0 ? "early" : "late";
-  return { state: "ok", level, days, diff, temp: aetiAvg(temps) };
+  return { state: "ok", phase, level, days, diff, temp: aetiAvg(temps) };
 }
 
 function hatchShiftText(r) {
   const deg = (v) => Math.abs(v).toFixed(1).replace(".", ",");
   if (r.state === "ok") {
+    if (r.phase === "past") return {
+      pos: r.days,
+      title: { early: "Var líklega fyrr en venjulega", normal: "Var líklega á svipuðum tíma og venjulega", late: "Var líklega seinna en venjulega" }[r.level],
+      text: (r.level === "normal"
+        ? "Vatnshitinn í vor benti ekki til mikilla frávika."
+        : `Vatnið var ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári fyrri hluta júní.`) + " Aðaltíma mýsins er lokið í ár."
+    };
     const size = Math.abs(r.days) < 10 ? "um viku" : "allt að tveimur vikum";
     return {
       pos: r.days,
       title: { early: "Líklega fyrr en venjulega", normal: "Líklega á svipuðum tíma og venjulega", late: "Líklega seinna en venjulega" }[r.level],
       text: r.level === "normal"
-        ? "Vatnshitinn er nálægt meðallagi síðustu tvær vikur."
-        : `Vatnið hefur verið ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári síðustu tvær vikur. Reiknaðu með að mýið sé ${size} ${r.days > 0 ? "á undan" : "á eftir"} dagatalinu.`
+        ? "Vatnshiti síðustu tveggja vikna bendir ekki til mikilla frávika."
+        : `Vatnið hefur verið ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári síðustu tvær vikur. Reiknaðu með að mýið sé ${size} ${r.days > 0 ? "á undan" : "á eftir"} dagatalinu.${r.phase === "first" ? " Þetta er fyrsta vísbending og getur breyst í maí." : ""}`
     };
   }
   return {
     "no-baseline": { title: "Ekki hægt að meta enn", text: "Það vantar vatnshita fyrri ára til samanburðar. Dagatalið miðast við meðalár þangað til." },
-    "off-season": { title: "Ekki metið á þessum árstíma", text: "Matið er virkt frá 1. maí til 15. júní, þegar mest er af mýinu." },
+    "off-season": { title: "Ekki metið á þessum árstíma", text: "Matið fylgir veiðitímabilinu og hefst 20. apríl." },
     "no-data": { title: "Ekki hægt að meta núna", text: "Það vantar nýlegar mælingar á vatnshita. Dagatalið miðast við meðalár." }
   }[r.state];
 }
