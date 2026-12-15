@@ -10,10 +10,12 @@ const AETI_CONFIG = {
   windowDays: 14,        // dagar í meðaltali
   minDays: 10,           // lágmark mældra daga í glugganum
   minBaselineYears: 5,   // FORSENDA: færri ár teljast ekki „meðalár“
-  maxShiftDays: 14,      // FORSENDA: aldrei sýnd meiri hliðrun en þetta
+  maxShiftDays: 14,      // mesta hliðrun sem sást 1. maí til 15. júní á árunum 2000–2019
   normalWithinDays: 4,   // FORSENDA: minni munur telst „á svipuðum tíma“
   minWarmingPerDay: 0.02,// °C á dag; hlýni vatnið hægar segir hitamunur ekkert um daga
-  from: "04-20", to: "07-15"
+  // Prófað á vorunum 2000–2019: á þessu bili er hliðrunin stöðug og fer aldrei yfir 14 daga.
+  // Í apríl og eftir miðjan júní sveiflast hún of mikið til að segja eitthvað um klakið.
+  from: "05-01", to: "06-15"
 };
 
 const aetiDay = 86400000;
@@ -72,7 +74,7 @@ function hatchShiftText(r) {
   }
   return {
     "no-baseline": { title: "Ekki hægt að meta enn", text: "Það vantar vatnshita fyrri ára til samanburðar. Dagatalið miðast við meðalár þangað til." },
-    "off-season": { title: "Ekki metið á þessum árstíma", text: "Matið er virkt frá 20. apríl til 15. júlí, á meðan vatnið er að hlýna." },
+    "off-season": { title: "Ekki metið á þessum árstíma", text: "Matið er virkt frá 1. maí til 15. júní, þegar mest er af mýinu." },
     "no-data": { title: "Ekki hægt að meta núna", text: "Það vantar nýlegar mælingar á vatnshita. Dagatalið miðast við meðalár." }
   }[r.state];
 }
