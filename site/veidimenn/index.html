@@ -44,6 +44,7 @@
     <!-- Röðin fylgir síðunni utan tímabils; á tímabilinu færir script.js Veiðispá fremst -->
     <a href="#nuna">Aðstæður</a>
     <a href="#veidispa">Veiðispá</a>
+    <a href="#aeti">Ætisdagatal</a>
     <a href="#kort">Kort</a>
     <a href="#reglur">Leyfi og reglur</a>
     <a href="../" class="nav-crosslink">
@@ -218,6 +219,149 @@
 
     </section>
 
+    <!-- Ætisdagatal: fast dagatal byggt á rannsóknum, og til hliðar mat á hliðrun eftir vatnshita (aetisdagatal.js) -->
+    <section class="section" id="aeti">
+      <h2>Ætisdagatal</h2>
+      <p class="section-intro">Hvað er á matseðli bleikju og urriða yfir veiðitímabilið? Veldu æti til að sjá meira.</p>
+      <div class="aeti-layout">
+        <div class="aeti-main">
+          <table class="aeti-table">
+            <thead>
+              <tr>
+                <th class="aeti-label"><span class="sr-only">Æti</span></th>
+                <th scope="col" class="aeti-month" data-month="4"><span aria-hidden="true">Apr.</span><span class="sr-only">apríl</span></th>
+                <th scope="col" class="aeti-month" data-month="5"><span aria-hidden="true">Maí</span><span class="sr-only">maí</span></th>
+                <th scope="col" class="aeti-month" data-month="6"><span aria-hidden="true">Jún.</span><span class="sr-only">júní</span></th>
+                <th scope="col" class="aeti-month" data-month="7"><span aria-hidden="true">Júl.</span><span class="sr-only">júlí</span></th>
+                <th scope="col" class="aeti-month" data-month="8"><span aria-hidden="true">Ág.</span><span class="sr-only">ágúst</span></th>
+                <th scope="col" class="aeti-month" data-month="9"><span aria-hidden="true">Sep.</span><span class="sr-only">september</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="aeti-row">
+                <th scope="row" class="aeti-label">
+                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-my">
+                    <span class="aeti-name">Mýfluga</span>
+                    <span class="aeti-fish">Bleikja</span>
+                  </button>
+                </th>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l3" aria-hidden="true"></span><span class="sr-only">mikið, stutt rannsóknum</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-fall" aria-hidden="true"></span><span class="sr-only">mikið í byrjun, fer svo minnkandi, stutt rannsóknum</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+              </tr>
+              <tr class="aeti-detail" id="aeti-my" hidden>
+                <td colspan="7">
+                  <p>Á vorin sækja öll bleikjuafbrigðin í púpur á leið upp í yfirborðið. Púpur og flugur eru stór hluti af fæðu murtu í maí og byrjun júní. Eftir það er lítið vitað um magnið. Klakið sjálft hefur ekki verið mælt í vatninu, matið byggir á magainnihaldi.</p>
+                  <p><strong>Flugur:</strong> Grannur peacock</p>
+                </td>
+              </tr>
+              <tr class="aeti-row">
+                <th scope="row" class="aeti-label">
+                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-vor">
+                    <span class="aeti-name">Vorfluga</span>
+                    <span class="aeti-fish">Bleikja</span>
+                  </button>
+                </th>
+                <td class="aeti-cell"><span class="aeti-unknown" aria-hidden="true">?</span><span class="sr-only">óþekkt</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
+              </tr>
+              <tr class="aeti-detail" id="aeti-vor" hidden>
+                <td colspan="7">
+                  <p>Vorflugulirfur hafa fundist í bleikjumögum, en ekki er staðfest hvaða tegundir lifa í vatninu. Tímasetningin er fengin úr rannsókn á lindalæk á Suðvesturlandi og gæti verið önnur hér.</p>
+                  <p><strong>Flugur:</strong> Þykkur peacock</p>
+                </td>
+              </tr>
+              <tr class="aeti-row">
+                <th scope="row" class="aeti-label">
+                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-bobbi">
+                    <span class="aeti-name">Vatnabobbi</span>
+                    <span class="aeti-fish">Bleikja</span>
+                  </button>
+                </th>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l2" aria-hidden="true"></span><span class="sr-only">nokkuð, stutt rannsóknum</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
+                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
+              </tr>
+              <tr class="aeti-detail" id="aeti-bobbi" hidden>
+                <td colspan="7">
+                  <p>Aðalfæða kuðungableikju og dvergbleikju. Bobbinn klekst ekki eins og fluga og er í vatninu allt árið, mest á 0–10 metra dýpi í grýttum botni. Hann víkur að hluta fyrir púpum á vorin, en hve mikið er ályktað.</p>
+                  <p><strong>Flugur:</strong> Krókurinn</p>
+                </td>
+              </tr>
+              <tr class="aeti-row">
+                <th scope="row" class="aeti-label">
+                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-sili">
+                    <span class="aeti-name">Hornsíli</span>
+                    <span class="aeti-fish">Sílableikja og smærri urriði</span>
+                  </button>
+                </th>
+                <td class="aeti-cell" colspan="6"><span class="aeti-even">Í boði allt tímabilið</span></td>
+              </tr>
+              <tr class="aeti-detail" id="aeti-sili" hidden>
+                <td colspan="7">
+                  <p>Aðalfæða sílableikjunnar. Hjá urriða kemur hornsíli einkum við sögu hjá smærri fiski. Sílin halda sig mest í gróðri á 10–20 metra dýpi og hrygna í júní og júlí. Ekki er vitað hvort þau ganga þá upp á grunnið.</p>
+                  <p><strong>Flugur:</strong> Skoffín, Gyllt jafnvægisfluga</p>
+                </td>
+              </tr>
+              <tr class="aeti-row">
+                <th scope="row" class="aeti-label">
+                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-murta">
+                    <span class="aeti-name">Murta</span>
+                    <span class="aeti-fish">Urriði</span>
+                  </button>
+                </th>
+                <td class="aeti-cell" colspan="6"><span class="aeti-even">Í boði allt tímabilið</span></td>
+              </tr>
+              <tr class="aeti-detail" id="aeti-murta" hidden>
+                <td colspan="7">
+                  <p>Aðalfæða urriðans mestallt líf hans. Murtan leitar upp undir yfirborð þegar sól er lágt á lofti og urriðinn fylgir henni. Sveiflur yfir sumarið hafa ekki verið mældar.</p>
+                  <p><strong>Flugur:</strong> Skuggabaldur, Dýflissan</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="aeti-key">
+            <li><span class="aeti-swatch" aria-hidden="true"></span>Stutt rannsóknum úr vatninu</li>
+            <li><span class="aeti-swatch aeti-guess" aria-hidden="true"></span>Ályktað</li>
+            <li><span class="aeti-swatch aeti-swatch-none" aria-hidden="true">?</span>Óþekkt</li>
+            <li>Hærri súla merkir meira æti</li>
+          </ul>
+        </div>
+        <aside class="aeti-shift" id="aeti-shift" aria-labelledby="aeti-shift-head">
+          <h3 id="aeti-shift-head">Mýið í ár</h3>
+          <div class="aeti-scale" aria-hidden="true">
+            <div class="aeti-track"><span class="aeti-dot" id="aeti-shift-dot" hidden></span></div>
+            <div class="aeti-ends"><span>Fyrr</span><span>Meðalár</span><span>Seinna</span></div>
+          </div>
+          <p class="aeti-shift-title" id="aeti-shift-title">&hellip;</p>
+          <p id="aeti-shift-text"></p>
+          <p class="aeti-shift-note">Áætlun út frá vatnshita, ekki mæling á klaki.</p>
+        </aside>
+      </div>
+      <details class="vsp-explainer">
+        <summary>Á hverju byggir dagatalið?</summary>
+        <p>Dagatalið byggir á birtum rannsóknum á fæðu og lífríki í Þingvallavatni. Þær eru flestar frá árunum 1983–1992 og sýna mánuði eða árstíðir, ekki einstaka daga. Vatnið hefur hlýnað síðan þá, svo klakið gæti verið fyrr á ferðinni núna. Flugurnar eru val Jakobs Sindra, ekki niðurstaða rannsókna.</p>
+        <p>Matið til hliðar ber vatnshita síðustu tveggja vikna saman við meðalár. Það sýnir aldrei meira en tveggja vikna hliðrun og á aðeins við um mýið. Engir hitaþröskuldar fyrir klak hafa verið mældir í Þingvallavatni.</p>
+        <p>Helstu heimildir:
+          <a href="https://iris.hi.is/en/publications/diet-differentiation-in-polymorphic-arctic-charr-in-thingvallavat/" target="_blank" rel="noopener">Malmquist o.fl. 1992</a> (fæða bleikju),
+          <a href="https://www.researchgate.net/publication/230563227" target="_blank" rel="noopener">Snorrason o.fl. 1992</a> (murta),
+          <a href="https://link.springer.com/article/10.1007/BF00007034" target="_blank" rel="noopener">Lindegaard 1992</a> (botndýr),
+          <a href="https://iris.hi.is/en/publications/threespine-stickleback-gasterosteus-aculeatus-in-thingvallavatn-h/" target="_blank" rel="noopener">Sandlund o.fl. 1992</a> (hornsíli),
+          <a href="https://matis.is/wp-content/uploads/skyrslur/48-09-Kvikasilfur-i-urrida.pdf" target="_blank" rel="noopener">Jóhannes Sturlaugsson o.fl. 2009</a> (urriði) og
+          <a href="https://link.springer.com/chapter/10.1007/978-94-009-4043-7_43" target="_blank" rel="noopener">Gísli Már Gíslason og Sigfússon 1987</a> (vorfluga).</p>
+      </details>
+    </section>
+
     <section class="section map-section" id="kort">
       <h2>Kort af þjóðgarðinum</h2>
 
@@ -357,5 +501,6 @@
   <script src="../forecast-config.js"></script>
   <script src="../forecast-engine.js"></script>
   <script src="../script.js"></script>
+  <script src="../aetisdagatal.js"></script>
 </body>
 </html>

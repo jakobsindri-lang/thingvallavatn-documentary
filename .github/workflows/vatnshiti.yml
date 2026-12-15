@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add site/assets/data/vatnshiti.json
+          git add site/assets/data/vatnshiti.json site/assets/data/vatnshiti-saga.json
           git diff --cached --quiet || git commit -m "Update Thingvallavatn water temperature"
           git push
 

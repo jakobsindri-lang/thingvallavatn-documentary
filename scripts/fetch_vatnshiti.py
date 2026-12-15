@@ -13,7 +13,25 @@ from datetime import datetime, timezone
 
 URL = "https://www.landsvirkjun.is/rauntimavoktun/vatnshiti-thingvallavatns"
 OUT_PATH = "site/assets/data/vatnshiti.json"
+ARCHIVE_PATH = "site/assets/data/vatnshiti-saga.json"
 HISTORY_DAYS = 14
+REWRITE_DAYS = 3  # older days are final; the source's oldest day can be a partial day
+
+
+def update_archive(daily):
+    """Merge daily averages into the permanent archive (never drops old days)."""
+    try:
+        with open(ARCHIVE_PATH, encoding="utf-8") as f:
+            archive = json.load(f)
+    except FileNotFoundError:
+        archive = {}
+    recent = sorted(daily)[-REWRITE_DAYS:]
+    for day, temps in daily.items():
+        if day in recent or day not in archive:
+            archive[day] = round(sum(temps) / len(temps), 1)
+    with open(ARCHIVE_PATH, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(archive.items())), f, indent=0)
+        f.write("\n")
 
 
 def main():
@@ -64,6 +82,8 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+    update_archive(daily)
 
     print(f"Latest: {temp}°C at {updated}. History: {len(history)} days.")
 

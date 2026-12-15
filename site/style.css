@@ -2436,3 +2436,106 @@ button {
   .section-divider img { width: 170px; }
   .footer-lake svg { width: 130px; }
 }
+
+/* ── Ætisdagatal ───────────────────────────────────────────────────────── */
+.aeti-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+.aeti-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.aeti-label { width: 11rem; text-align: left; font-weight: 400; }
+.aeti-month { padding: 0.5rem 0.2rem; font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); }
+.aeti-month.is-current { color: var(--color-bg); background: var(--color-accent-light); border-radius: 6px; }
+.aeti-row { border-top: 1px solid var(--border-soft); }
+.aeti-toggle {
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.6rem 0.5rem 0.6rem 0;
+  text-align: left;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.aeti-name { display: block; font-size: 1.1rem; line-height: 1.25; }
+.aeti-name::after { content: " +"; color: var(--color-accent-light); }
+.aeti-toggle[aria-expanded="true"] .aeti-name::after { content: " \2212"; }
+.aeti-toggle:hover .aeti-name { color: var(--color-accent-light); }
+.aeti-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.aeti-fish { display: block; font-size: 0.85rem; line-height: 1.3; color: var(--color-text-muted); }
+.aeti-cell { height: 4.5rem; padding: 0.6rem 1px; vertical-align: bottom; text-align: center; }
+.aeti-bar { display: block; background-color: var(--color-accent); border-radius: 3px 3px 0 0; }
+.aeti-l1 { height: 1.1rem; }
+.aeti-l2 { height: 2.2rem; }
+.aeti-l3 { height: 3.3rem; }
+.aeti-fall { height: 3.3rem; border-radius: 0; clip-path: polygon(0 0, 45% 0, 100% 67%, 100% 100%, 0 100%); }
+.aeti-guess {
+  background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+/* Neðri hlutinn er staðfestur, aukningin ofan á er ályktuð */
+.aeti-mix {
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom / 100% 2.2rem no-repeat,
+    repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.aeti-unknown { display: block; color: var(--color-text-muted); }
+.aeti-even {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+.aeti-detail td { padding: 0 0 1.25rem; }
+.section .aeti-detail p { max-width: 62ch; margin: 0 0 0.5rem; font-size: 1rem; }
+.aeti-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.aeti-swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  vertical-align: -1px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+}
+.aeti-swatch.aeti-guess { background-color: transparent; }
+.aeti-swatch-none { background: none; line-height: 0.8rem; text-align: center; }
+.aeti-shift { padding: 1.5rem; background: var(--color-bg-card); border-radius: var(--radius); }
+.aeti-shift h3 { font-size: 1.25rem; line-height: 1.2; }
+.aeti-scale { margin: 1.4rem 0 1.1rem; }
+.aeti-track { position: relative; height: 4px; border-radius: 2px; background: rgba(143, 217, 232, 0.3); }
+.aeti-track::before { content: ""; position: absolute; left: calc(50% - 1px); top: -5px; width: 2px; height: 14px; background: var(--color-text-muted); }
+.aeti-dot { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--color-accent-light); }
+.aeti-ends { display: flex; justify-content: space-between; margin-top: 0.7rem; font-size: 0.85rem; color: var(--color-text-muted); }
+.section .aeti-shift p { margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.5; }
+.section .aeti-shift .aeti-shift-title { color: var(--color-text); font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.section .aeti-shift .aeti-shift-note { margin: 0; font-size: 0.85rem; color: var(--color-text-muted); }
+
+@media (max-width: 860px) {
+  .aeti-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
+@media (max-width: 560px) {
+  .aeti-label { width: 6.4rem; }
+  .aeti-name { font-size: 1rem; }
+  .aeti-fish { font-size: 0.8rem; }
+  .aeti-month { font-size: 0.8rem; }
+}
