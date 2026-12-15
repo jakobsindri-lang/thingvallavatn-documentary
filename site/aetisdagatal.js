@@ -17,8 +17,9 @@ const AETI_CONFIG = {
   // Snemma vors ýkir vatnshitinn hliðrunina. Á vorunum 2000–2019 skilaði aðeins þriðjungur af
   // hliðruninni 20. apríl sér í lok maí, helmingur 30. apríl. Því er hún dempuð fram til 31. maí.
   dampStart: 0.35, dampPerDay: 0.016,
-  // Eftir 15. júní er toppurinn liðinn og sumarhitinn segir ekkert um hann: matið er fryst þann dag.
-  freeze: "06-15"
+  // Hiti í júní segir lítið um topp sem er að líða hjá: matið er fryst 1. júní.
+  // Eftir 15. júní er aðaltímanum lokið og textinn fer í þátíð.
+  freeze: "06-01", peakEnds: "06-15"
 };
 
 const aetiDay = 86400000;
@@ -31,8 +32,8 @@ function estimateHatchShift(now, history, baseline, cfg = AETI_CONFIG) {
   const md = aetiIso(today).slice(5);
   if (!baseline || !(baseline.ar >= cfg.minBaselineYears)) return { state: "no-baseline" };
   if (md < cfg.from || md > cfg.to) return { state: "off-season" };
-  const past = md > cfg.freeze;
-  if (past) today = new Date(`${today.getUTCFullYear()}-${cfg.freeze}T00:00:00Z`);
+  const past = md > cfg.peakEnds;
+  if (md > cfg.freeze) today = new Date(`${today.getUTCFullYear()}-${cfg.freeze}T00:00:00Z`);
   const phase = past ? "past" : md < "05-01" ? "first" : "live";
 
   // Aðeins heilir dagar: gærdagurinn og 13 dagar þar á undan
@@ -65,7 +66,7 @@ function estimateHatchShift(now, history, baseline, cfg = AETI_CONFIG) {
   const raw = (diff / rate) * damp;                          // jákvætt = fyrr á ferð
   const days = Math.max(-cfg.maxShiftDays, Math.min(cfg.maxShiftDays, raw));
   const level = Math.abs(days) < cfg.normalWithinDays ? "normal" : days > 0 ? "early" : "late";
-  return { state: "ok", phase, level, days, diff, temp: aetiAvg(temps) };
+  return { state: "ok", phase, held: md > cfg.freeze, level, days, diff, temp: aetiAvg(temps) };
 }
 
 function hatchShiftText(r) {
@@ -76,15 +77,15 @@ function hatchShiftText(r) {
       title: { early: "Var líklega fyrr en venjulega", normal: "Var líklega á svipuðum tíma og venjulega", late: "Var líklega seinna en venjulega" }[r.level],
       text: (r.level === "normal"
         ? "Vatnshitinn í vor benti ekki til mikilla frávika."
-        : `Vatnið var ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári fyrri hluta júní.`) + " Aðaltíma mýsins er lokið í ár."
+        : `Vatnið var ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári seinni hluta maí.`) + " Aðaltíma mýsins er lokið í ár."
     };
     const size = Math.abs(r.days) < 10 ? "um viku" : "allt að tveimur vikum";
     return {
       pos: r.days,
       title: { early: "Líklega fyrr en venjulega", normal: "Líklega á svipuðum tíma og venjulega", late: "Líklega seinna en venjulega" }[r.level],
       text: r.level === "normal"
-        ? "Vatnshiti síðustu tveggja vikna bendir ekki til mikilla frávika."
-        : `Vatnið hefur verið ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári síðustu tvær vikur. Reiknaðu með að mýið sé ${size} ${r.days > 0 ? "á undan" : "á eftir"} dagatalinu.${r.phase === "first" ? " Þetta er fyrsta vísbending og getur breyst í maí." : ""}`
+        ? (r.held ? "Vatnshitinn í maí benti ekki til mikilla frávika." : "Vatnshiti síðustu tveggja vikna bendir ekki til mikilla frávika.")
+        : `Vatnið hefur verið ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári ${r.held ? "seinni hluta maí" : "síðustu tvær vikur"}. Reiknaðu með að mýið sé ${size} ${r.days > 0 ? "á undan" : "á eftir"} dagatalinu.${r.phase === "first" ? " Þetta er fyrsta vísbending og getur breyst í maí." : ""}`
     };
   }
   return {
