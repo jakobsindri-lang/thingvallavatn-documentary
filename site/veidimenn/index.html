@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <a class="skip-link" href="#nuna">Fara beint í efni</a>
+  <a class="skip-link" href="#veidispa">Fara beint í efni</a>
 
   <header class="hero hero-compact" id="hero">
     <div class="hero-content">
@@ -41,10 +41,7 @@
   </header>
 
   <nav class="site-nav">
-    <!-- Röðin fylgir síðunni utan tímabils; á tímabilinu færir script.js Veiðispá fremst -->
-    <a href="#nuna">Aðstæður</a>
     <a href="#veidispa">Veiðispá</a>
-    <a href="#aeti">Ætisdagatal</a>
     <a href="#kort">Kort</a>
     <a href="#reglur">Leyfi og reglur</a>
     <a href="../" class="nav-crosslink">
@@ -73,293 +70,63 @@
 
   <main>
 
-    <!-- Aðstæður núna: þrír reitir sem svara „hvernig er við vatnið?“ í einni sjónhendingu.
-         Hver reitur opnar ítarefni beint fyrir neðan (eitt í einu). Gamlir tenglar (#spa, #vatnshiti, #tungl) opna réttan reit. -->
-    <section class="section now-strip" id="nuna" aria-labelledby="nuna-title">
-      <h2 id="nuna-title" class="now-title">Aðstæður núna<span class="now-date" id="now-date"></span></h2>
-      <div class="now-grid">
-        <button type="button" class="now-item" aria-expanded="false" aria-controls="vatnshiti">
-          <span class="now-label">Vatnshiti</span>
-          <span class="now-value" id="now-water">&hellip;</span>
-          <span class="now-sub" id="now-water-sub"></span>
-          <span class="now-more">Graf síðustu daga <span class="now-chevron" aria-hidden="true">›</span></span>
-        </button>
-        <button type="button" class="now-item" aria-expanded="false" aria-controls="spa">
-          <span class="now-label">Veður í dag</span>
-          <span class="now-value" id="now-weather">&hellip;</span>
-          <span class="now-sub" id="now-weather-sub"></span>
-          <span class="now-more">7 daga spá <span class="now-chevron" aria-hidden="true">›</span></span>
-        </button>
-        <button type="button" class="now-item" aria-expanded="false" aria-controls="tungl">
-          <span class="now-label">Tungl</span>
-          <span class="now-value" id="now-moon">&hellip;</span>
-          <span class="now-sub" id="now-moon-sub"></span>
-          <span class="now-more">Tunglhjól <span class="now-chevron" aria-hidden="true">›</span></span>
-        </button>
+    <!-- Gagnvirka vatnið: þriggja daga spá og sumarið í heild (veidivatn.js).
+         Gamlir tenglar (#nuna, #aeti, #spa) virka áfram. -->
+    <section class="lv" id="veidispa" aria-label="Veiðispá og ætisdagatal">
+      <span id="nuna"></span><span id="aeti"></span>
+      <div class="lv-stage" id="lv-stage">
+        <canvas id="lv-gl" aria-hidden="true"></canvas><canvas id="lv-2d" role="img" aria-label=""></canvas>
+        <div class="lv-hud" id="lv-hud"><h2 id="lv-date"></h2><p id="lv-a"></p><p id="lv-b"></p></div>
+        <div id="lv-tags"></div>
+        <div class="lv-card" id="lv-card" hidden><button id="lv-x" aria-label="Loka">×</button><h3 id="lv-ch"></h3><p id="lv-cp"></p></div>
       </div>
-
-      <div class="now-details">
-      <section class="now-detail weather" id="spa" aria-labelledby="spa-title" hidden>
-        <h3 id="spa-title">Veðurspá í Vatnskoti, 7 dagar</h3>
-        <div class="weather-grid" id="weather-grid">
-          <p class="weather-status">Hleð inn veðurspá&hellip;</p>
+      <div class="lv-con">
+        <p class="lv-closed" id="lv-closed" hidden><strong>Veiðitímabilið er ekki í gangi.</strong> <span id="lv-count">Það hefst 20. apríl.</span></p>
+        <p class="lv-closed" id="lv-fail" hidden>Ekki tókst að sækja veðurspá núna. <a href="https://www.blika.is/spa/8553" target="_blank" rel="noopener">Skoða spá á Bliku</a>.</p>
+        <div id="lv-spa" hidden>
+        <div class="lv-days" id="lv-days" role="group" aria-label="Dagur"><button></button><button></button><button></button></div>
+        <div class="lv-row">
+          <div class="lv-lab" id="lv-lab" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="lv-view" id="lv-view"><input type="range" id="lv-r" min="0" max="72" step="1" aria-label="Klukkustund í þriggja daga spá"><div class="lv-roll" id="lv-roll"><svg id="lv-svg" aria-hidden="true"></svg><div class="lv-cur" id="lv-cur"></div></div></div>
         </div>
-        <p class="weather-source">
-          Veðurgögn frá <a href="https://gamli.blika.is/spa/8553" target="_blank" rel="noopener">Bliku ↗</a>.
-        </p>
-        <p class="weather-source" id="spa-fetched-note" hidden></p>
-      </section>
-
-      <section class="now-detail weather" id="vatnshiti" aria-labelledby="vatnshiti-title" hidden>
-        <h3 id="vatnshiti-title">Vatnshiti síðustu daga</h3>
-        <div class="water-temp-widget" id="water-temp-widget">
-          <p class="weather-status">Hleð vatnshita&hellip;</p>
         </div>
-        <p class="weather-source">
-          Vatnshiti frá <a href="https://www.landsvirkjun.is/rauntimavoktun/vatnshiti-thingvallavatns" target="_blank" rel="noopener">Landsvirkjun ↗</a>.
-        </p>
-      </section>
-
-      <section class="now-detail weather" id="tungl" aria-labelledby="tungl-title" hidden>
-        <h3 id="tungl-title">Tunglstaða</h3>
-        <div class="moon-widget" id="moon-widget">
-          <div class="moon-wheel-inner">
-            <div id="moon-wheel-svg" class="moon-wheel-svg" aria-hidden="true"></div>
-            <div class="moon-wheel-center">
-              <div class="moon-phase-name" id="moon-phase-name">Hleð&hellip;</div>
-              <div class="moon-wheel-stat">Birta <b id="moon-illum-pct">&hellip;</b></div>
-              <div class="moon-wheel-stat" id="moon-times">Gengur</div>
-              <div class="moon-wheel-stat">Skýjahula <b id="moon-cloud-pct">&hellip;</b></div>
+        <div id="lv-summer" hidden>
+        <div class="lv-head"><h3>Allt sumarið</h3><button id="lv-play"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path id="lv-ic" d="M4 2l12 7-12 7z" fill="currentColor"/></svg><span id="lv-pt">Spila sumarið</span></button><button id="lv-back">Aftur í daginn í dag</button></div>
+        <div class="lv-row">
+          <div class="lv-lab s" id="lv-slab"></div>
+          <div class="lv-sum" id="lv-sum"><input type="range" id="lv-sr" min="0" max="148" step="1" aria-label="Dagur á veiðitímabilinu"><svg id="lv-ssvg" aria-hidden="true"></svg><div class="lv-cur" id="lv-scur"><i id="lv-sdot"></i></div></div>
+        </div>
+        </div>
+        <div class="lv-notes">
+          <details class="vsp-explainer" id="spa">
+            <summary>Veðurspá í Vatnskoti, 7 dagar</summary>
+            <div class="weather-grid" id="weather-grid">
+              <p class="weather-status">Hleð inn veðurspá&hellip;</p>
             </div>
-          </div>
+            <p class="weather-source" id="spa-fetched-note" hidden></p>
+          </details>
+          <details class="vsp-explainer">
+            <summary>Hvernig er spáin reiknuð?</summary>
+            <p>Spáin vegur saman veðurspá frá Bliku, vatnshita frá Landsvirkjun, skýjahulu og stöðu tunglsins. Vægi þessara þátta byggja ekki á almennri formúlu heldur á reynslu og þekkingu sem hefur safnast við veiðar í Þingvallavatni sjálfu. Því hærri sem línan er, því meiri eru líkurnar á töku. Urriði og bleikja fá hvor sína spá, enda hafa veður og birta ólík áhrif á tegundirnar tvær. Ljós bakgrunnur er dagur og dökkur nótt.</p>
+            <p>Línan við „Aðstæður“ sýnir öldurnar á vatninu. Hún verður rauð þegar vindur er of mikill til að kasta flugu. Vindörvarnar vísa þangað sem vindurinn blæs.</p>
+            <p>Spáin er leiðbeinandi og kemur ekki í stað eigin mats við vatnið, aðstæður geta breyst hratt. Hún er þróuð samhliða <a href="../">heimildamynd um Þingvallavatn</a>.</p>
+          </details>
+          <details class="vsp-explainer">
+            <summary>Á hverju byggir „Allt sumarið“?</summary>
+            <p>Æti og ferðir fiska byggja á birtum rannsóknum á lífríki Þingvallavatns. Þær eru flestar frá árunum 1983–1992 og sýna mánuði eða árstíðir, ekki einstaka daga. Skiptin milli tímabila eru því mjúk. Mýið er metið út frá magainnihaldi fiska, ekki mældu klaki, og tímasetning vorflugunnar er fengin úr læk á Suðvesturlandi. Ferðir urriðans upp á grynningar byggja á reynslu veiðimanna. Staðsetning fiska á myndinni er til skýringar og hlutföll eru ekki rétt.</p>
+            <p>Tímasetning mýsins í ár er áætluð með því að bera vatnshita að vori saman við meðaltal áranna 2000–2020. Hún hliðrast aldrei um meira en tvær vikur og er fest 1. júní.</p>
+            <p>Helstu heimildir:
+              <a href="https://iris.hi.is/en/publications/diet-differentiation-in-polymorphic-arctic-charr-in-thingvallavat/" target="_blank" rel="noopener">Malmquist o.fl. 1992</a> (fæða bleikju),
+              <a href="https://www.researchgate.net/publication/230563227" target="_blank" rel="noopener">Snorrason o.fl. 1992</a> (murta),
+              <a href="https://link.springer.com/article/10.1007/BF00007034" target="_blank" rel="noopener">Lindegaard 1992</a> (botndýr),
+              <a href="https://iris.hi.is/en/publications/threespine-stickleback-gasterosteus-aculeatus-in-thingvallavatn-h/" target="_blank" rel="noopener">Sandlund o.fl. 1992</a> (hornsíli),
+              <a href="https://matis.is/wp-content/uploads/skyrslur/48-09-Kvikasilfur-i-urrida.pdf" target="_blank" rel="noopener">Jóhannes Sturlaugsson o.fl. 2009</a> (urriði) og
+              <a href="https://link.springer.com/chapter/10.1007/978-94-009-4043-7_43" target="_blank" rel="noopener">Gísli Már Gíslason og Sigfússon 1987</a> (vorfluga).</p>
+          </details>
+          <p class="weather-source" id="vsp-fetched-note" hidden></p>
+          <p class="weather-source">Veðurgögn frá <a href="https://www.blika.is/spa/8553" target="_blank" rel="noopener">Bliku ↗</a>. Vatnshiti frá <a href="https://www.landsvirkjun.is/rauntimavoktun/vatnshiti-thingvallavatns" target="_blank" rel="noopener">Landsvirkjun ↗</a>.</p>
         </div>
-        <p class="moon-photo-credit">Tunglmynd: <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg" target="_blank" rel="noopener">Gregory H. Revera</a> / Wikimedia Commons CC BY-SA 3.0</p>
-      </section>
       </div>
-    </section>
-
-    <section class="section weather" id="veidispa">
-      <h2>Veiðispá</h2>
-      <div class="vsp-day-tabs" id="vsp-day-tabs" role="tablist" aria-label="Veldu dag" hidden>
-        <button type="button" class="vsp-day-tab" data-day-offset="0" role="tab" aria-selected="true"></button>
-        <button type="button" class="vsp-day-tab" data-day-offset="1" role="tab" aria-selected="false"></button>
-        <button type="button" class="vsp-day-tab" data-day-offset="2" role="tab" aria-selected="false"></button>
-      </div>
-      <div class="forecast-loading" id="forecast-loading">
-        <p class="weather-status">Hleð inn veiðispá&hellip;</p>
-      </div>
-
-      <!-- Utan tímabils: ein þétt lína í stað stórs spjalds (spáin er lokuð 7 mánuði á ári) -->
-      <div class="forecast-closed" id="forecast-closed" hidden>
-        <p class="forecast-closed-line">
-          <strong>Veiðitímabilið er ekki í gangi.</strong>
-          <span class="forecast-countdown" id="forecast-countdown">Það hefst 20. apríl.</span>
-        </p>
-        <p class="forecast-closed-sub">Spálíkanið er virkt á veiðitímabilinu, frá 20. apríl til 15. september.</p>
-      </div>
-
-      <div class="forecast-result" id="forecast-result" hidden>
-        <div class="vsp-wrap">
-          <table class="vsp-table">
-            <thead>
-              <tr>
-                <th class="vsp-th-label"></th>
-                <th class="vsp-th" id="th-morgunn">
-                  <span class="vsp-col-name">Morgunn</span>
-                  <span class="vsp-col-range">04–10</span>
-                </th>
-                <th class="vsp-th" id="th-dagur">
-                  <span class="vsp-col-name">Dagur</span>
-                  <span class="vsp-col-range">10–18</span>
-                </th>
-                <th class="vsp-th" id="th-kvold">
-                  <span class="vsp-col-name">Kvöld</span>
-                  <span class="vsp-col-range">18–23</span>
-                </th>
-                <th class="vsp-th" id="th-nott">
-                  <span class="vsp-col-name">Nótt</span>
-                  <span class="vsp-col-range">23–04</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="vsp-row">
-                <td class="vsp-row-label"><img class="vsp-row-icon" src="../assets/illustrations/urridi.png" alt="Urriði" width="538" height="192"></td>
-                <td class="vsp-cell" id="trout-morgunn"></td>
-                <td class="vsp-cell" id="trout-dagur"></td>
-                <td class="vsp-cell" id="trout-kvold"></td>
-                <td class="vsp-cell" id="trout-nott"></td>
-              </tr>
-              <tr class="vsp-row">
-                <td class="vsp-row-label"><img class="vsp-row-icon" src="../assets/illustrations/bleikja.png" alt="Bleikja" width="475" height="184"></td>
-                <td class="vsp-cell" id="largechar-morgunn"></td>
-                <td class="vsp-cell" id="largechar-dagur"></td>
-                <td class="vsp-cell" id="largechar-kvold"></td>
-                <td class="vsp-cell" id="largechar-nott"></td>
-              </tr>
-              <tr class="vsp-row vsp-row-last">
-                <td class="vsp-row-label">Aðstæður</td>
-                <td class="vsp-cell vsp-cell-cond" id="cond-morgunn"></td>
-                <td class="vsp-cell vsp-cell-cond" id="cond-dagur"></td>
-                <td class="vsp-cell vsp-cell-cond" id="cond-kvold"></td>
-                <td class="vsp-cell vsp-cell-cond" id="cond-nott"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="forecast-data-note" id="forecast-data-note"></p>
-      </div>
-      <details class="vsp-explainer">
-        <summary>Hvernig er spáin reiknuð?</summary>
-        <p>Spáin vegur saman veðurspá frá Bliku, vatnshita frá Landsvirkjun, skýjahulu og stöðu tunglsins. Vægi þessara þátta byggja ekki á almennri formúlu heldur á reynslu og þekkingu sem hefur safnast við veiðar í Þingvallavatni sjálfu. Líkurnar á töku birtast sem 1 til 5 upplýstir fiskar, því fleiri því betra, en fluguveiðiaðstæður eru metnar slæmar, fínar eða mjög fínar. Urriði og bleikja fá hvor sína spá, enda hafa veður og birta ólík áhrif á tegundirnar tvær.</p>
-        <p>Spáin er leiðbeinandi og kemur ekki í stað eigin mats við vatnið, aðstæður geta breyst hratt.</p>
-      </details>
-      <p class="weather-source" id="vsp-fetched-note" hidden></p>
-      <p class="weather-source">Spáin er þróuð samhliða <a href="../">heimildamynd um Þingvallavatn</a>.</p>
-
-    </section>
-
-    <!-- Ætisdagatal: fast dagatal byggt á rannsóknum, og til hliðar mat á hliðrun eftir vatnshita (aetisdagatal.js) -->
-    <section class="section" id="aeti">
-      <h2>Ætisdagatal</h2>
-      <p class="section-intro">Hvað er á matseðli bleikju og urriða yfir veiðitímabilið? Veldu æti til að sjá meira.</p>
-      <div class="aeti-layout">
-        <div class="aeti-main">
-          <table class="aeti-table">
-            <thead>
-              <tr>
-                <th class="aeti-label"><span class="sr-only">Æti</span></th>
-                <th scope="col" class="aeti-month" data-month="4"><span aria-hidden="true">Apr.</span><span class="sr-only">apríl</span></th>
-                <th scope="col" class="aeti-month" data-month="5"><span aria-hidden="true">Maí</span><span class="sr-only">maí</span></th>
-                <th scope="col" class="aeti-month" data-month="6"><span aria-hidden="true">Jún.</span><span class="sr-only">júní</span></th>
-                <th scope="col" class="aeti-month" data-month="7"><span aria-hidden="true">Júl.</span><span class="sr-only">júlí</span></th>
-                <th scope="col" class="aeti-month" data-month="8"><span aria-hidden="true">Ág.</span><span class="sr-only">ágúst</span></th>
-                <th scope="col" class="aeti-month" data-month="9"><span aria-hidden="true">Sep.</span><span class="sr-only">september</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="aeti-row">
-                <th scope="row" class="aeti-label">
-                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-my">
-                    <span class="aeti-name">Mýfluga</span>
-                    <span class="aeti-fish">Bleikja</span>
-                  </button>
-                </th>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l3" aria-hidden="true"></span><span class="sr-only">mikið, stutt rannsóknum</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-fall" aria-hidden="true"></span><span class="sr-only">mikið í byrjun, fer svo minnkandi, stutt rannsóknum</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-              </tr>
-              <tr class="aeti-detail" id="aeti-my" hidden>
-                <td colspan="7">
-                  <p>Á vorin sækja öll bleikjuafbrigðin í púpur á leið upp í yfirborðið. Púpur og flugur eru stór hluti af fæðu murtu í maí og byrjun júní. Eftir það er lítið vitað um magnið. Klakið sjálft hefur ekki verið mælt í vatninu, matið byggir á magainnihaldi.</p>
-                  <p><strong>Flugur:</strong> Grannur peacock</p>
-                </td>
-              </tr>
-              <tr class="aeti-row">
-                <th scope="row" class="aeti-label">
-                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-vor">
-                    <span class="aeti-name">Vorfluga</span>
-                    <span class="aeti-fish">Bleikja</span>
-                  </button>
-                </th>
-                <td class="aeti-cell"><span class="aeti-unknown" aria-hidden="true">?</span><span class="sr-only">óþekkt</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l1 aeti-guess" aria-hidden="true"></span><span class="sr-only">lítið, ályktað</span></td>
-              </tr>
-              <tr class="aeti-detail" id="aeti-vor" hidden>
-                <td colspan="7">
-                  <p>Vorflugulirfur hafa fundist í bleikjumögum, en ekki er staðfest hvaða tegundir lifa í vatninu. Tímasetningin er fengin úr rannsókn á lindalæk á Suðvesturlandi og gæti verið önnur hér.</p>
-                  <p><strong>Flugur:</strong> Þykkur peacock</p>
-                </td>
-              </tr>
-              <tr class="aeti-row">
-                <th scope="row" class="aeti-label">
-                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-bobbi">
-                    <span class="aeti-name">Vatnabobbi</span>
-                    <span class="aeti-fish">Bleikja</span>
-                  </button>
-                </th>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l2 aeti-guess" aria-hidden="true"></span><span class="sr-only">nokkuð, ályktað</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l2" aria-hidden="true"></span><span class="sr-only">nokkuð, stutt rannsóknum</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
-                <td class="aeti-cell"><span class="aeti-bar aeti-l3 aeti-mix" aria-hidden="true"></span><span class="sr-only">mikið, aukningin er ályktuð</span></td>
-              </tr>
-              <tr class="aeti-detail" id="aeti-bobbi" hidden>
-                <td colspan="7">
-                  <p>Aðalfæða kuðungableikju og dvergbleikju. Bobbinn klekst ekki eins og fluga og er í vatninu allt árið, mest á 0–10 metra dýpi í grýttum botni. Hann víkur að hluta fyrir púpum á vorin, en hve mikið er ályktað.</p>
-                  <p><strong>Flugur:</strong> Krókurinn</p>
-                </td>
-              </tr>
-              <tr class="aeti-row">
-                <th scope="row" class="aeti-label">
-                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-sili">
-                    <span class="aeti-name">Hornsíli</span>
-                    <span class="aeti-fish">Sílableikja og smærri urriði</span>
-                  </button>
-                </th>
-                <td class="aeti-cell" colspan="6"><span class="aeti-even">Í boði allt tímabilið</span></td>
-              </tr>
-              <tr class="aeti-detail" id="aeti-sili" hidden>
-                <td colspan="7">
-                  <p>Aðalfæða sílableikjunnar. Hjá urriða kemur hornsíli einkum við sögu hjá smærri fiski. Sílin halda sig mest í gróðri á 10–20 metra dýpi og hrygna í júní og júlí. Ekki er vitað hvort þau ganga þá upp á grunnið.</p>
-                  <p><strong>Flugur:</strong> Skoffín, Gyllt jafnvægisfluga</p>
-                </td>
-              </tr>
-              <tr class="aeti-row">
-                <th scope="row" class="aeti-label">
-                  <button type="button" class="aeti-toggle" aria-expanded="false" aria-controls="aeti-murta">
-                    <span class="aeti-name">Murta</span>
-                    <span class="aeti-fish">Urriði</span>
-                  </button>
-                </th>
-                <td class="aeti-cell" colspan="6"><span class="aeti-even">Í boði allt tímabilið</span></td>
-              </tr>
-              <tr class="aeti-detail" id="aeti-murta" hidden>
-                <td colspan="7">
-                  <p>Aðalfæða urriðans mestallt líf hans. Murtan leitar upp undir yfirborð þegar sól er lágt á lofti og urriðinn fylgir henni. Sveiflur yfir sumarið hafa ekki verið mældar.</p>
-                  <p><strong>Flugur:</strong> Skuggabaldur, Dýflissan</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <ul class="aeti-key">
-            <li><span class="aeti-swatch" aria-hidden="true"></span>Stutt rannsóknum úr vatninu</li>
-            <li><span class="aeti-swatch aeti-guess" aria-hidden="true"></span>Ályktað</li>
-            <li><span class="aeti-swatch aeti-swatch-none" aria-hidden="true">?</span>Óþekkt</li>
-            <li>Hærri súla merkir meira æti</li>
-          </ul>
-        </div>
-        <aside class="aeti-shift" id="aeti-shift" aria-labelledby="aeti-shift-head">
-          <h3 id="aeti-shift-head">Mýið í ár</h3>
-          <div class="aeti-scale" aria-hidden="true">
-            <div class="aeti-track"><span class="aeti-dot" id="aeti-shift-dot" hidden></span></div>
-            <div class="aeti-ends"><span>Fyrr</span><span>Meðalár</span><span>Seinna</span></div>
-          </div>
-          <p class="aeti-shift-title" id="aeti-shift-title">&hellip;</p>
-          <p id="aeti-shift-text"></p>
-          <p class="aeti-shift-note">Áætlun út frá vatnshita, ekki mæling á klaki.</p>
-        </aside>
-      </div>
-      <details class="vsp-explainer">
-        <summary>Á hverju byggir dagatalið?</summary>
-        <p>Dagatalið byggir á birtum rannsóknum á fæðu og lífríki í Þingvallavatni. Þær eru flestar frá árunum 1983–1992 og sýna mánuði eða árstíðir, ekki einstaka daga. Vatnið hefur hlýnað síðan þá, svo klakið gæti verið fyrr á ferðinni núna. Flugurnar eru val Jakobs Sindra, ekki niðurstaða rannsókna.</p>
-        <p>Matið til hliðar ber vatnshita síðustu tveggja vikna saman við meðaltal áranna 2000–2020. Í apríl og maí er dregið úr hliðruninni, því snemma vors ýkir vatnshitinn muninn. Matið er fest 1. júní og stendur þannig út tímabilið. Matið sýnir aldrei meira en tveggja vikna hliðrun og á aðeins við um mýið. Engir hitaþröskuldar fyrir klak hafa verið mældir í Þingvallavatni.</p>
-        <p>Helstu heimildir:
-          <a href="https://iris.hi.is/en/publications/diet-differentiation-in-polymorphic-arctic-charr-in-thingvallavat/" target="_blank" rel="noopener">Malmquist o.fl. 1992</a> (fæða bleikju),
-          <a href="https://www.researchgate.net/publication/230563227" target="_blank" rel="noopener">Snorrason o.fl. 1992</a> (murta),
-          <a href="https://link.springer.com/article/10.1007/BF00007034" target="_blank" rel="noopener">Lindegaard 1992</a> (botndýr),
-          <a href="https://iris.hi.is/en/publications/threespine-stickleback-gasterosteus-aculeatus-in-thingvallavatn-h/" target="_blank" rel="noopener">Sandlund o.fl. 1992</a> (hornsíli),
-          <a href="https://matis.is/wp-content/uploads/skyrslur/48-09-Kvikasilfur-i-urrida.pdf" target="_blank" rel="noopener">Jóhannes Sturlaugsson o.fl. 2009</a> (urriði) og
-          <a href="https://link.springer.com/chapter/10.1007/978-94-009-4043-7_43" target="_blank" rel="noopener">Gísli Már Gíslason og Sigfússon 1987</a> (vorfluga).</p>
-      </details>
     </section>
 
     <section class="section map-section" id="kort">
@@ -502,5 +269,6 @@
   <script src="../forecast-engine.js"></script>
   <script src="../script.js"></script>
   <script src="../aetisdagatal.js"></script>
+  <script src="../veidivatn.js"></script>
 </body>
 </html>

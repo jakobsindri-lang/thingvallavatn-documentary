@@ -1,7 +1,5 @@
-// ── Ætisdagatal ─────────────────────────────────────────────────────────────
-// Dagatalið sjálft er fast og stendur í veidimenn/index.html. Hér er aðeins:
-//   1. núverandi mánuður auðkenndur og raðir opnaðar
-//   2. matið til hliðar: er klakið líklega fyrr eða seinna en í meðalári?
+// ── Hliðrun mýsins ───────────────────────────────────────────────────────────
+// Er mýið líklega fyrr eða seinna á ferð en í meðalári? Birt í veidivatn.js.
 //
 // Aðferð: meðalhiti síðustu 14 daga er borinn saman við meðaltal sömu daga fyrri ára.
 // Hitamunur er umreiknaður í daga með því hve hratt vatnið hlýnar á þessum árstíma í meðalári.
@@ -69,66 +67,4 @@ function estimateHatchShift(now, history, baseline, cfg = AETI_CONFIG) {
   return { state: "ok", phase, held: md > cfg.freeze, level, days, diff, temp: aetiAvg(temps) };
 }
 
-function hatchShiftText(r) {
-  const deg = (v) => Math.abs(v).toFixed(1).replace(".", ",");
-  if (r.state === "ok") {
-    if (r.phase === "past") return {
-      pos: r.days,
-      title: { early: "Var líklega fyrr en venjulega", normal: "Var líklega á svipuðum tíma og venjulega", late: "Var líklega seinna en venjulega" }[r.level],
-      text: (r.level === "normal"
-        ? "Vatnshitinn í vor benti ekki til mikilla frávika."
-        : `Vatnið var ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári seinni hluta maí.`) + " Aðaltíma mýsins er lokið í ár."
-    };
-    const size = Math.abs(r.days) < 10 ? "um viku" : "allt að tveimur vikum";
-    return {
-      pos: r.days,
-      title: { early: "Líklega fyrr en venjulega", normal: "Líklega á svipuðum tíma og venjulega", late: "Líklega seinna en venjulega" }[r.level],
-      text: r.level === "normal"
-        ? (r.held ? "Vatnshitinn í maí benti ekki til mikilla frávika." : "Vatnshiti síðustu tveggja vikna bendir ekki til mikilla frávika.")
-        : `Vatnið hefur verið ${deg(r.diff)} °C ${r.diff > 0 ? "hlýrra" : "kaldara"} en í meðalári ${r.held ? "seinni hluta maí" : "síðustu tvær vikur"}. Reiknaðu með að mýið sé ${size} ${r.days > 0 ? "á undan" : "á eftir"} dagatalinu.${r.phase === "first" ? " Þetta er fyrsta vísbending og getur breyst í maí." : ""}`
-    };
-  }
-  return {
-    "no-baseline": { title: "Ekki hægt að meta enn", text: "Það vantar vatnshita fyrri ára til samanburðar. Dagatalið miðast við meðalár þangað til." },
-    "off-season": { title: "Ekki metið á þessum árstíma", text: "Matið fylgir veiðitímabilinu og hefst 20. apríl." },
-    "no-data": { title: "Ekki hægt að meta núna", text: "Það vantar nýlegar mælingar á vatnshita. Dagatalið miðast við meðalár." }
-  }[r.state];
-}
-
-function renderHatchShift(result) {
-  const box = document.getElementById("aeti-shift");
-  if (!box) return;
-  const t = hatchShiftText(result);
-  document.getElementById("aeti-shift-title").textContent = t.title;
-  document.getElementById("aeti-shift-text").textContent = t.text;
-  const dot = document.getElementById("aeti-shift-dot");
-  dot.hidden = t.pos === undefined;
-  if (t.pos !== undefined) dot.style.left = `${50 - (t.pos / AETI_CONFIG.maxShiftDays) * 46}%`;
-}
-
-function markHatchMonth(now) {
-  const m = now.getUTCMonth() + 1;
-  const inSeason = (m > 4 || (m === 4 && now.getUTCDate() >= 20)) && (m < 9 || (m === 9 && now.getUTCDate() <= 15));
-  document.querySelectorAll(".aeti-table th[data-month]").forEach((th) => {
-    const current = inSeason && Number(th.dataset.month) === m;
-    th.classList.toggle("is-current", current);
-    if (current) th.setAttribute("aria-current", "date"); else th.removeAttribute("aria-current");
-  });
-}
-
-if (typeof document !== "undefined") {
-  document.querySelectorAll(".aeti-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
-    });
-  });
-  markHatchMonth(new Date());
-  const aetiBase = `${window.ASSET_BASE ?? ""}assets/data/`;
-  const aetiJson = (f) => fetch(aetiBase + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  Promise.all([aetiJson("vatnshiti-saga.json"), aetiJson("vatnshiti-medalar.json")])
-    .then(([h, b]) => renderHatchShift(estimateHatchShift(new Date(), h, b)))
-    .catch(() => renderHatchShift({ state: "no-data" }));
-}
-if (typeof module !== "undefined") module.exports = { estimateHatchShift, hatchShiftText, AETI_CONFIG };
+if (typeof module !== "undefined") module.exports = { estimateHatchShift, AETI_CONFIG };

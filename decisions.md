@@ -161,3 +161,12 @@
   „Co-Authored-By: Claude"-línu.** Notandinn lítur á commitin sem sína eigin
   vinnu. Sjá `Learnings/verklagsreglur-fyrir-claude.md` fyrir varanlegu
   regluna, nú framfylgt með `includeCoAuthoredBy: false` í Claude-stillingum.
+
+- **Veiðisíðan er eitt gagnvirkt viðmót (`site/veidivatn.js`)** í stað kaflanna „Aðstæður núna“, „Veiðispá“ (tafla)
+  og „Ætisdagatal“. Sami kóði teiknar þriggja daga spá og sumarið í heild. Spálíkanið sjálft er óbreytt: viðmótið
+  keyrir `runForecast` fyrir hvern hálftíma. Línan „Bleikja“ notar stórbleikjumatið eins og taflan gerði, en
+  liggur í lágmarki þegar það er ekki virkt í stað þess að hverfa. Utan veiðitímabils sést vatnið með veðri
+  dagsins, án líkinda.
+- **Klukkutímaspá Bliku (`GetCorrdiffForecast1klst`) er sótt í `vedurspa-klst.json`** með sama hætti og dagsspáin.
+  Blika sendir aðeins tímana fram undan, svo liðnir tímar dagsins eru geymdir úr fyrri skrá. Vanti skrána notar
+  viðmótið dagsspána, sama gildi allan sólarhringinn.

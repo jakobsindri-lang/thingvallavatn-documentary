@@ -1064,46 +1064,6 @@ button {
   color: var(--color-text-muted);
 }
 
-.water-temp-widget {
-  background: var(--color-bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
-  margin-top: 1.5rem;
-}
-
-.water-temp-current {
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-.water-temp-label {
-  display: block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-text-muted);
-  margin-bottom: 0.3rem;
-}
-
-.water-temp-value {
-  font-size: 2.8rem;
-  font-weight: 300;
-  color: var(--color-accent-light);
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.water-temp-time {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-.water-temp-chart-wrap {
-  margin-top: 0.25rem;
-  position: relative;
-}
-
 .wt-tooltip {
   position: absolute;
   background: rgba(8, 22, 32, 0.92);
@@ -1116,12 +1076,6 @@ button {
   transform: translateX(-50%);
   white-space: nowrap;
   z-index: 5;
-}
-
-.water-temp-chart {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 
 .weather-source {
@@ -1297,7 +1251,6 @@ button {
   font-size: 0.8rem;
 }
 
-/* Forecast cards */
 /* ── Leyfi og reglur: þrír dálkar í einu spjaldi (staflast í síma) ── */
 .rules-panel {
   display: grid;
@@ -1419,275 +1372,6 @@ button {
   }
 }
 
-/* Lokuð veiðispá: ein þétt lína. Útskýring og „Gögn sótt“ eiga ekki við. */
-#veidispa.is-closed .vsp-explainer,
-#veidispa.is-closed #vsp-fetched-note {
-  display: none !important;
-}
-
-.section .forecast-closed-line {
-  margin: 0;
-  max-width: none;
-  font-size: 1.05rem;
-  color: var(--color-text);
-}
-
-.section .forecast-closed-sub {
-  margin: 0.35rem 0 0;
-  max-width: none;
-  font-size: 0.88rem;
-  color: var(--color-text-muted);
-}
-
-.now-date {
-  font-style: normal;
-}
-
-/* ── Núna við vatnið: yfirlit efst á veiðisíðunni ── */
-.now-strip {
-  padding-bottom: 0;
-}
-
-.section > h2.now-title {
-  text-align: center;
-  font-size: 1rem;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.4;
-  color: var(--color-text-muted);
-  margin-bottom: 0.9rem;
-}
-
-/* Þrír aðskildir hnappar, hver með sinn ramma (ekki eitt samskeytt spjald) */
-.now-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.9rem;
-  margin: 0;
-}
-
-/* Hver reitur er hnappur sem opnar ítarefni fyrir neðan */
-.now-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: var(--color-bg-card);
-  padding: 1.1rem 1.25rem 1rem;
-  min-width: 0;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  color: inherit;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.now-item:hover {
-  background: #133349;
-  border-color: rgba(143, 217, 232, 0.35);
-}
-
-/* Opinn hnappur: áherslulitur á ramma svo ljóst sé hvaða ítarefni er opið */
-.now-item[aria-expanded="true"] {
-  background: #16394f;
-  border-color: var(--color-accent);
-}
-
-.now-item:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.now-label {
-  font-size: 0.85rem;
-  color: var(--color-accent-light);
-}
-
-.now-more {
-  margin-top: 0.7rem;
-  font-size: 0.8rem;
-  color: var(--color-accent-light);
-}
-
-.now-chevron {
-  display: inline-block;
-  margin-left: 0.15rem;
-  transition: transform 0.2s ease;
-}
-
-.now-item[aria-expanded="true"] .now-chevron {
-  transform: rotate(90deg);
-}
-
-/* Ítarefnið: opnast beint undir reitunum, eitt í einu */
-.now-details {
-  margin-top: 0.75rem;
-}
-
-.now-detail {
-  padding: 1.5rem 1.5rem 1.25rem;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  background: rgba(15, 42, 61, 0.45);
-}
-
-.section .now-detail h3 {
-  font-size: 1.25rem;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--color-text);
-  margin-bottom: 1rem;
-}
-
-/* Nýjasta gildið stendur nú þegar á reitnum; ítarefnið sýnir bara grafið */
-.now-detail .water-temp-current {
-  display: none;
-}
-
-/* Græjurnar höfðu sinn eigin ramma; inni í ítarefninu væri það kassi í kassa */
-.now-detail .weather-grid {
-  margin-top: 0;
-}
-
-.now-detail .water-temp-widget,
-.now-detail .moon-widget {
-  margin-top: 0;
-  padding: 0;
-  background: none;
-  border: none;
-}
-
-.now-value {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.35rem;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text);
-}
-
-.now-icon {
-  display: inline-flex;
-  color: var(--color-text);
-}
-
-.now-icon svg {
-  width: 1.1em;
-  height: 1.1em;
-}
-
-.now-sub {
-  margin-top: 0.3rem;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 600px) {
-  .now-grid {
-    gap: 0.5rem;
-  }
-  .now-item {
-    padding: 0.85rem 0.5rem 0.85rem;
-  }
-  .now-sub,
-  .now-more {
-    font-size: 0.75rem;
-  }
-  .now-detail {
-    padding: 1.1rem 0.75rem 1rem;
-  }
-}
-
-.forecast-closed {
-  margin-top: 0.5rem;
-  padding: 1.1rem 1.5rem;
-  border-radius: var(--radius);
-  background: var(--color-bg-card);
-  border: 1px solid var(--border-soft);
-  text-align: center;
-}
-
-.forecast-closed h3 {
-  color: var(--color-accent-light);
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-}
-
-.forecast-closed p {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  max-width: none;
-}
-
-.forecast-closed p + p {
-  margin-top: 0.75rem;
-}
-
-.forecast-closed a {
-  color: var(--color-accent-light);
-}
-
-.forecast-closed .forecast-countdown {
-  color: var(--color-text);
-}
-
-.forecast-loading {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-.forecast-result {
-  margin-top: 1.5rem;
-}
-
-/* Dagaveljari fyrir veiðispá */
-.vsp-day-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.vsp-day-tab {
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  background: var(--color-bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 999px;
-  padding: 0.4rem 1.1rem;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.vsp-day-tab:hover {
-  border-color: var(--color-accent);
-  color: var(--color-text);
-}
-
-.vsp-day-tab.is-active {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent);
-  color: var(--color-accent-light);
-  font-weight: 600;
-}
-
-.vsp-day-tab:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.forecast-data-note {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin-top: 1rem;
-  margin-bottom: 0;
-  max-width: none;
-}
-
 .vsp-explainer {
   margin-top: 1.5rem;
   text-align: center;
@@ -1703,238 +1387,6 @@ button {
 .vsp-explainer p {
   margin-top: 0.75rem;
   text-align: left;
-}
-
-/* ── Veiðispá tafla ────────────────────────────────────────────────────── */
-
-.vsp-wrap {
-  overflow-x: auto;
-  margin-top: 1.25rem;
-}
-
-.vsp-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.vsp-th-label {
-  width: 7.5rem;
-}
-
-.vsp-th {
-  text-align: center;
-  padding: 0.5rem 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--border-soft);
-  transition: background 0.2s;
-}
-
-.vsp-th.is-current {
-  background: rgba(143, 217, 232, 0.08);
-}
-
-.vsp-col-name {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.vsp-th.is-current .vsp-col-name {
-  color: var(--color-accent-light);
-}
-
-.vsp-col-range {
-  display: block;
-  font-size: 0.67rem;
-  color: var(--color-text-muted);
-  opacity: 0.6;
-}
-
-.vsp-row {
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.vsp-row-last {
-  border-bottom: none;
-}
-
-.vsp-row-label {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  padding: 0.6rem 0.75rem 0.6rem 0;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.vsp-row-icon {
-  display: block;
-  width: 68px;
-  height: auto;
-}
-
-.vsp-cell {
-  text-align: center;
-  padding: 0.5rem 0.4rem;
-  vertical-align: middle;
-  transition: background 0.2s;
-}
-
-.vsp-cell.is-current {
-  background: rgba(143, 217, 232, 0.08);
-}
-
-/* Fish icons */
-.fish {
-  display: inline-block;
-  font-size: 1.05rem;
-  line-height: 1;
-  margin: 0 0.05rem;
-}
-
-.fish.dull {
-  filter: grayscale(1);
-  opacity: 0.15;
-}
-
-.fish.bright.fish-red    { filter: sepia(1) saturate(8) hue-rotate(330deg); }
-.fish.bright.fish-yellow { filter: sepia(1) saturate(5) hue-rotate(15deg); }
-.fish.bright.fish-green  { filter: sepia(1) saturate(7) hue-rotate(80deg); }
-
-/* Aðstæður */
-.vsp-cell-cond {
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 0.3rem 0.1rem;
-}
-
-.cond-bad  { color: #e05c5c; }
-.cond-ok   { color: #c9a030; }
-.cond-good { color: var(--color-accent-light); }
-
-@media (max-width: 560px) {
-  .vsp-th-label  { width: 4rem; }
-  .vsp-row-label { font-size: 0.7rem; padding-right: 0.3rem; }
-  .vsp-row-icon  { width: 40px; }
-  .fish          { font-size: 0.5rem; margin: 0 0.01rem; }
-  .vsp-col-name  { font-size: 0.66rem; }
-  .vsp-col-range { font-size: 0.56rem; }
-  .vsp-cell-cond { font-size: 0.62rem; }
-  .vsp-th, .vsp-cell { padding-left: 0.15rem; padding-right: 0.15rem; }
-}
-
-@media (max-width: 360px) {
-  .vsp-th-label  { width: 3.2rem; }
-  .vsp-row-icon  { width: 32px; }
-  .fish          { font-size: 0.42rem; }
-  .vsp-col-name  { font-size: 0.6rem; }
-  .vsp-cell-cond { font-size: 0.56rem; }
-}
-
-/* Moon widget */
-.moon-widget {
-  display: flex;
-  justify-content: center;
-  margin: 1.5rem auto 0;
-  padding: 2rem 1.5rem;
-  background: var(--color-bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  max-width: 640px;
-}
-
-.moon-wheel-inner {
-  position: relative;
-  width: 513px;
-  max-width: 100%;
-}
-
-.moon-wheel-svg svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.moon-wheel-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 163px;
-  text-align: center;
-}
-
-.moon-today-dot {
-  cursor: pointer;
-}
-
-.moon-tooltip {
-  position: absolute;
-  background: rgba(8, 22, 32, 0.92);
-  border: 1px solid rgba(143, 217, 232, 0.3);
-  color: var(--color-accent-light);
-  font-size: 0.8rem;
-  padding: 0.28rem 0.65rem;
-  border-radius: 6px;
-  pointer-events: none;
-  transform: translate(-50%, calc(-100% - 10px));
-  white-space: nowrap;
-  z-index: 5;
-}
-
-.moon-phase-name {
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--color-accent-light);
-  letter-spacing: 0.02em;
-  margin-bottom: 0.5rem;
-}
-
-.moon-wheel-stat {
-  font-size: 0.76rem;
-  color: var(--color-text-muted);
-  margin-top: 0.25rem;
-}
-
-.moon-wheel-stat b {
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-@media (max-width: 600px) {
-  .moon-widget {
-    padding: 1.5rem 1rem;
-  }
-
-  .moon-wheel-inner {
-    width: 405px;
-  }
-
-  .moon-wheel-center {
-    width: 138px;
-  }
-}
-
-/* Á mjóum skjám er ekki pláss fyrir textann inni í hjólinu (hann skarast við tunglmyndirnar):
-   textinn fer undir hjólið í staðinn */
-@media (max-width: 440px) {
-  .moon-wheel-center {
-    position: static;
-    transform: none;
-    width: auto;
-    margin-top: 1rem;
-  }
-}
-
-.moon-photo-credit {
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  opacity: 0.55;
-  text-align: center;
-  margin: 0.5rem 0 0;
-}
-
-.moon-photo-credit a {
-  color: inherit;
 }
 
 /* Footer */
@@ -2437,105 +1889,409 @@ button {
   .footer-lake svg { width: 130px; }
 }
 
-/* ── Ætisdagatal ───────────────────────────────────────────────────────── */
-.aeti-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  gap: 2.5rem;
-  align-items: start;
-  margin-top: 2rem;
+/* ── Gagnvirka vatnið á veiðisíðunni (veidivatn.js) ────────────────────── */
+.lv {
+  padding: 0 0 2.5rem;
+  --pad: max(1.5rem, calc(50% - 526px));
+  --lab: 118px;
 }
-.aeti-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.aeti-label { width: 11rem; text-align: left; font-weight: 400; }
-.aeti-month { padding: 0.5rem 0.2rem; font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); }
-.aeti-month.is-current { color: var(--color-bg); background: var(--color-accent-light); border-radius: 6px; }
-.aeti-row { border-top: 1px solid var(--border-soft); }
-.aeti-toggle {
+.lv p,
+.lv h2,
+.lv h3 {
+  margin: 0;
+}
+.lv-stage {
+  position: relative;
+  height: clamp(360px, 52vh, 480px);
+  overflow: hidden;
+  background: #0d3346;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lv-stage.drag,
+.lv-stage.drag * {
+  cursor: grabbing;
+}
+.lv-stage canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 4.5rem;
-  padding: 0.6rem 0.5rem 0.6rem 0;
+  height: 100%;
+}
+.lv-hud {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  bottom: 1.25rem;
+  pointer-events: none;
+  color: #fff;
+  text-shadow:
+    0 1px 10px rgba(3, 14, 22, 0.85),
+    0 0 3px rgba(3, 14, 22, 0.6);
+}
+.lv-hud h2 {
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 600;
   text-align: left;
-  color: var(--color-text);
-  background: none;
+  margin-bottom: 0.35rem;
+}
+.lv-hud p {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.lv button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.lv-tag {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  padding: 0;
   border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 14px;
+  touch-action: pan-y;
+}
+.lv-tag span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -6px);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(3, 18, 28, 0.8);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.lv-tag:hover span,
+.lv-tag:focus-visible span {
+  opacity: 1;
+}
+.lv-card {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: 1.5rem;
+  width: min(22rem, calc(100% - 2rem));
+  padding: 1.1rem 1.3rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(4, 20, 30, 0.92);
+  color: #e8f3f7;
+  cursor: auto;
+}
+.lv-card h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+  padding-right: 2rem;
+}
+.lv-card p {
+  line-height: 1.5;
+}
+.lv-card button {
+  position: absolute;
+  right: 0.4rem;
+  top: 0.3rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 1.6rem;
   cursor: pointer;
 }
-.aeti-name { display: block; font-size: 1.1rem; line-height: 1.25; }
-.aeti-name::after { content: " +"; color: var(--color-accent-light); }
-.aeti-toggle[aria-expanded="true"] .aeti-name::after { content: " \2212"; }
-.aeti-toggle:hover .aeti-name { color: var(--color-accent-light); }
-.aeti-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.aeti-fish { display: block; font-size: 0.85rem; line-height: 1.3; color: var(--color-text-muted); }
-.aeti-cell { height: 4.5rem; padding: 0.6rem 1px; vertical-align: bottom; text-align: center; }
-.aeti-bar { display: block; background-color: var(--color-accent); border-radius: 3px 3px 0 0; }
-.aeti-l1 { height: 1.1rem; }
-.aeti-l2 { height: 2.2rem; }
-.aeti-l3 { height: 3.3rem; }
-.aeti-fall { height: 3.3rem; border-radius: 0; clip-path: polygon(0 0, 45% 0, 100% 67%, 100% 100%, 0 100%); }
-.aeti-guess {
-  background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 6px);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
+.lv-con {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
-/* Neðri hlutinn er staðfestur, aukningin ofan á er ályktuð */
-.aeti-mix {
-  background:
-    linear-gradient(var(--color-accent), var(--color-accent)) bottom / 100% 2.2rem no-repeat,
-    repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 6px);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
+.lv-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.8rem 0 0 var(--lab);
 }
-.aeti-unknown { display: block; color: var(--color-text-muted); }
-.aeti-even {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.2rem;
-  font-size: 0.95rem;
+.lv-days button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #a3c1cd;
+  font: inherit;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--color-bg);
-  background: var(--color-accent);
-  border-radius: 3px;
+  cursor: pointer;
+  padding: 0;
 }
-.aeti-detail td { padding: 0 0 1.25rem; }
-.section .aeti-detail p { max-width: 62ch; margin: 0 0 0.5rem; font-size: 1rem; }
-.aeti-key {
+.lv-days button[aria-pressed="true"] {
+  color: #fff;
+}
+@media (hover: hover) {
+  .lv-days button:hover {
+    color: #fff;
+  }
+}
+#lv-view,
+#lv-lab {
+  transition: opacity 0.25s;
+}
+.lv.sea #lv-view,
+.lv.sea #lv-lab {
+  opacity: 0.45;
+}
+.lv-row {
+  display: grid;
+  grid-template-columns: var(--lab) minmax(0, 1fr);
+}
+.lv-lab {
+  position: relative;
+  font-size: 0.95rem;
+  color: #e8f3f7;
+}
+.lv-lab > * {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.lv-view,
+.lv-sum {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lv-sum {
+  overflow: visible;
+}
+.lv-view input,
+.lv-sum input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.lv-view:has(input:focus-visible),
+.lv-sum:has(input:focus-visible) {
+  outline: 2px solid #8fd9e8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.lv-roll {
+  position: relative;
+  transition: transform 0.35s ease;
+}
+.lv-roll svg,
+.lv-sum svg {
+  display: block;
+  font-family: Newsreader, Georgia, serif;
+  pointer-events: none;
+}
+.lv-cur {
+  position: absolute;
+  left: -1px;
+  top: 26px;
+  width: 2px;
+  background: #fff;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.lv-cur::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+#lv-scur {
+  top: 2px;
+}
+#lv-scur::before {
+  display: none;
+}
+.lv-cur i {
+  position: absolute;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+}
+.lv-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-soft);
-  list-style: none;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 1.3rem 0 0.3rem;
 }
-.aeti-swatch {
-  display: inline-block;
-  width: 1.1rem;
-  height: 0.8rem;
-  margin-right: 0.45rem;
-  vertical-align: -1px;
-  border-radius: 2px;
-  background-color: var(--color-accent);
+.lv-head h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-right: 0.4rem;
 }
-.aeti-swatch.aeti-guess { background-color: transparent; }
-.aeti-swatch-none { background: none; line-height: 0.8rem; text-align: center; }
-.aeti-shift { padding: 1.5rem; background: var(--color-bg-card); border-radius: var(--radius); }
-.aeti-shift h3 { font-size: 1.25rem; line-height: 1.2; }
-.aeti-scale { margin: 1.4rem 0 1.1rem; }
-.aeti-track { position: relative; height: 4px; border-radius: 2px; background: rgba(143, 217, 232, 0.3); }
-.aeti-track::before { content: ""; position: absolute; left: calc(50% - 1px); top: -5px; width: 2px; height: 14px; background: var(--color-text-muted); }
-.aeti-dot { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--color-accent-light); }
-.aeti-ends { display: flex; justify-content: space-between; margin-top: 0.7rem; font-size: 0.85rem; color: var(--color-text-muted); }
-.section .aeti-shift p { margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.5; }
-.section .aeti-shift .aeti-shift-title { color: var(--color-text); font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
-.section .aeti-shift .aeti-shift-note { margin: 0; font-size: 0.85rem; color: var(--color-text-muted); }
-
-@media (max-width: 860px) {
-  .aeti-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.lv-head button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid #2f5566;
+  border-radius: 999px;
+  background: none;
+  color: #cfe6ee;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
 }
-@media (max-width: 560px) {
-  .aeti-label { width: 6.4rem; }
-  .aeti-name { font-size: 1rem; }
-  .aeti-fish { font-size: 0.8rem; }
-  .aeti-month { font-size: 0.8rem; }
+.lv-head button:hover {
+  border-color: #8fd9e8;
+  color: #fff;
 }
+.ly button {
+  all: unset;
+  display: block;
+  padding: 3px 0;
+  cursor: help;
+  white-space: nowrap;
+  position: relative;
+}
+.ly button span {
+  border-bottom: 1px dotted #7d99a7;
+}
+.ly p {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 4px);
+  width: min(340px, calc(100vw - 2.5rem));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: normal;
+  color: #fff;
+  background: #17303d;
+  border: 1px solid #3d5c6b;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  pointer-events: none;
+}
+.ly.op,
+.ly:hover,
+.ly:focus-within {
+  z-index: 6;
+}
+.ly.op p,
+.ly button:focus-visible + p {
+  visibility: visible;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .ly:hover p {
+    visibility: visible;
+    opacity: 1;
+  }
+  .ly:hover span {
+    border-color: #fff;
+  }
+}
+@media (max-width: 699px) {
+  #lv-pt {
+    display: none;
+  }
+  #lv-play {
+    width: 44px;
+    justify-content: center;
+    padding: 0 !important;
+  }
+  .lv {
+    --lab: 102px;
+    --pad: 1rem;
+  }
+  .lv-stage {
+    height: clamp(320px, 44vh, 380px);
+  }
+  .lv-hud {
+    bottom: 0.8rem;
+  }
+  .lv-hud h2 {
+    font-size: 1.65rem;
+  }
+  .lv-hud p {
+    font-size: 0.95rem;
+  }
+  .lv-con {
+    padding: 0 1rem;
+  }
+  .lv-days {
+    margin-left: 0;
+    margin-top: 0.4rem;
+  }
+  .lv-days button {
+    font-size: 1rem;
+    border-bottom: 2px solid #1c3745;
+  }
+  .lv-days button[aria-pressed="true"] {
+    border-color: #fff;
+  }
+  .lv-days {
+    margin-bottom: 0.7rem;
+  }
+  .lv-lab {
+    font-size: 0.83rem;
+  }
+  .lv-head h3 {
+    font-size: 1.2rem;
+    margin-right: 0.1rem;
+  }
+  .lv-head button {
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+  }
+  .lv-card {
+    right: 1rem;
+    bottom: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+  .lv-tag span {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-roll,
+  .lv-cur,
+  .ly p,
+  .lv-tag span {
+    transition: none;
+  }
+}
+.lv-con [hidden] { display: none; }
+.lv-closed { padding: 1.1rem 0 0.2rem; line-height: 1.45; }
+.lv-closed strong { font-weight: 600; }
+.lv-notes { margin-top: 1.5rem; }
+.lv-notes .vsp-explainer p { max-width: 70ch; margin-bottom: 0.75rem; line-height: 1.55; }
+.lv-notes .weather-source { margin-top: 0.4rem; }
+.lv #nuna, .lv #aeti { position: absolute; }
