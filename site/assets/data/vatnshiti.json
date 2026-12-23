@@ -1,12 +1,8 @@
 {
-  "temp": 3.17,
-  "updated": "2026-12-22T23:00:00Z",
+  "temp": 3.18,
+  "updated": "2026-12-23T05:00:00Z",
   "source": "https://www.landsvirkjun.is/rauntimavoktun/vatnshiti-thingvallavatns",
   "history": [
-    {
-      "date": "2026-12-09",
-      "temp": 4.0
-    },
     {
       "date": "2026-12-10",
       "temp": 4.0
@@ -57,6 +53,10 @@
     },
     {
       "date": "2026-12-22",
+      "temp": 3.2
+    },
+    {
+      "date": "2026-12-23",
       "temp": 3.2
     }
   ]
