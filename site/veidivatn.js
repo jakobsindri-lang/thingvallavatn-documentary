@@ -870,10 +870,20 @@ void main(){
         ? { w: 3, dir: "na", c: 15, t: null, r: 0 }
         : { w: at(SC.w, h), dir: SC.d[cl(Math.round(h), 0, 72)], c: at(SC.c, h), t: at(SC.t, h), r: at(SC.r, h) };
     const alt = (t) => SunCalc.getPosition(new Date(t), LAT, LON);
+    // Þegar sumarið er skoðað helst klukkan föst og blandað er milli heilla daga.
+    // Annars snýst klukkan heilan hring á hverjum degi og allt titrar þegar sumarið er spilað.
     function env() {
-      const d = season ? S : D,
-        h = season ? hr : tau,
-        t = ms(d, h),
+      if (!season) return envAt(D, tau);
+      const d0 = Math.floor(S),
+        f = S - d0,
+        g0 = envAt(d0, hr);
+      if (f < 1e-3) return g0;
+      const g1 = envAt(d0 + 1, hr);
+      for (const k in g0) if (k !== "mi" || Math.sign(g0.mi) === Math.sign(g1.mi)) g0[k] += (g1[k] - g0[k]) * f;
+      return g0;
+    }
+    function envAt(d, h) {
+      const t = ms(d, h),
         s = alt(t),
         m = SunCalc.getMoonPosition(new Date(t), LAT, LON),
         il = SunCalc.getMoonIllumination(new Date(t)),
