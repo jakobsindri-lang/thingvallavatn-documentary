@@ -1,5 +1,5 @@
 {
-  "fetched": "2027-01-01T09:23:14.121459Z",
+  "fetched": "2027-01-01T17:57:26.998184Z",
   "source": "https://api.blika.is/GetCorrdiffForecast24klst/8553/",
   "days": [
     {
@@ -14,7 +14,7 @@
       "r": 0.0,
       "merki": "partlycloudy",
       "dtexti": "n",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -28,7 +28,7 @@
       "r": 0.0,
       "merki": "mostlycloudy",
       "dtexti": "n",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -42,7 +42,7 @@
       "r": 0.0,
       "merki": "cloudy",
       "dtexti": "nv",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -56,7 +56,7 @@
       "r": 1.0,
       "merki": "cloudy",
       "dtexti": "na",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -70,7 +70,7 @@
       "r": 0.0,
       "merki": "cloudy",
       "dtexti": "nv",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -84,7 +84,7 @@
       "r": 1.0,
       "merki": "mostlycloudy",
       "dtexti": "v",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -98,7 +98,7 @@
       "r": 3.0,
       "merki": "chancesnow",
       "dtexti": "sv",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -112,7 +112,7 @@
       "r": 1.0,
       "merki": "mostlycloudy",
       "dtexti": "v",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -126,7 +126,7 @@
       "r": 0.0,
       "merki": "mostlycloudy",
       "dtexti": "n",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -140,7 +140,7 @@
       "r": 0.0,
       "merki": "mostlycloudy",
       "dtexti": "nv",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -154,7 +154,7 @@
       "r": 5.0,
       "merki": "chancesnow",
       "dtexti": "s",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -168,7 +168,7 @@
       "r": 7.0,
       "merki": "chancesnow",
       "dtexti": "na",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -182,7 +182,7 @@
       "r": 12.0,
       "merki": "chancesnow",
       "dtexti": "a",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -196,7 +196,7 @@
       "r": 1.0,
       "merki": "cloudy",
       "dtexti": "n",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -210,7 +210,7 @@
       "r": 23.0,
       "merki": "rain",
       "dtexti": "a",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     },
     {
       "dags_keyrsla": "2026-12-31T12:00:00.000",
@@ -224,7 +224,7 @@
       "r": 11.0,
       "merki": "rain",
       "dtexti": "a",
-      "inserted_at": "2027-01-01T00:19:09.689"
+      "inserted_at": "2027-01-01T17:25:46.558"
     }
   ]
 }
